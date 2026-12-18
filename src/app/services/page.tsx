@@ -1,0 +1,97 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { buildMetadata } from "@/lib/metadata";
+import { HEALTHCARE_SERVICES } from "@/content/services";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { MedicalDisclaimer } from "@/components/common/MedicalDisclaimer";
+import { AppointmentCTA } from "@/components/home/AppointmentCTA";
+
+export const metadata = buildMetadata({
+  title: "Healthcare Services | Spectrum Sai Homoeo Clinic",
+  description:
+    "Explore 12 multi-specialty homeopathic services at Spectrum Sai Homoeo including Allergy, Asthma, Bones & Joints, Dermatology, Gynaecology, Thyroid, Diabetes, and more.",
+  path: "/services",
+});
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="rounded-b-3xl bg-[#DCEFE3]/55 pb-8 pt-5 sm:rounded-b-[3.5rem] sm:pb-14 sm:pt-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+            ]}
+          />
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 font-display text-xs font-semibold uppercase tracking-wider text-[#102C46]">
+            Multi-Specialty Care
+          </span>
+          <h1 className="heading-hero mt-4 max-w-3xl font-serif text-[#102C46]">
+            Our Healthcare Services
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#24415c] sm:text-lg">
+            Personalized, whole-person homeopathic consultations across twelve
+            clinical specialties in Chennai and Coimbatore.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-8 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {HEALTHCARE_SERVICES.map((service) => (
+              <article
+                key={service.slug}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#dce7df] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_-20px_rgba(16,44,70,0.16)] sm:rounded-[2rem]"
+              >
+                <div className="relative h-36 w-full overflow-hidden bg-[#F4F7F4] sm:h-48">
+                  <Image
+                    src={service.image}
+                    alt={`${service.title} care at Spectrum Sai Homoeo`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
+                  <h2 className="font-serif text-xl text-[#102C46] sm:text-2xl">
+                    {service.title}
+                  </h2>
+                  <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4f677d] sm:mt-2.5 sm:text-sm">
+                    {service.shortDescription}
+                  </p>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-[#dce7df] pt-4">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#102C46] hover:text-[#4f7d58]"
+                    >
+                      <span>Learn More</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+
+                    <Link
+                      href={`/appointment?treatment=${encodeURIComponent(service.title)}`}
+                      className="rounded-full bg-[#DCEFE3] px-4 py-1.5 font-display text-xs font-semibold text-[#102C46] transition-colors hover:bg-[#A7C9A9]/60"
+                    >
+                      Book Appointment
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <MedicalDisclaimer />
+          </div>
+        </div>
+      </section>
+
+      <AppointmentCTA />
+    </>
+  );
+}

@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-sage: #dcefe3;
+  --color-sage-light: #ebf6ef;
+  --color-navy: #102c46;
+  --color-navy-muted: #24415c;
+  --color-slate: #4f677d;
+  --color-white: #ffffff;
+  --color-soft: #f4f7f4;
+  --color-botanical: #a7c9a9;
+  --color-botanical-dark: #4f7d58;
+  --color-border: #dce7df;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sage: var(--color-sage);
+  --color-sage-light: var(--color-sage-light);
+  --color-navy: var(--color-navy);
+  --color-navy-muted: var(--color-navy-muted);
+  --color-slate: var(--color-slate);
+  --color-soft: var(--color-soft);
+  --color-botanical: var(--color-botanical);
+  --color-botanical-dark: var(--color-botanical-dark);
+  --color-border-soft: var(--color-border);
+
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    color: var(--color-navy);
+    letter-spacing: -0.015em;
+  }
+
+  main p {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+}
+
+.heading-hero {
+  font-size: clamp(1.6rem, 4vw, 3.5rem);
+  line-height: 1.14;
+}
+
+.heading-section {
+  font-size: clamp(1.375rem, 3vw, 2.65rem);
+  line-height: 1.18;
+}
+
+.heading-sub {
+  font-size: clamp(1.125rem, 2vw, 1.65rem);
+  line-height: 1.25;
 }
