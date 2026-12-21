@@ -31,8 +31,8 @@ export default function HomePage() {
       <AboutSection />
       <TreatmentsSection />
       <ServicesSection />
-      <WhyChooseSection />
       <DoctorsSection />
+      <WhyChooseSection />
       <GalleryPreview />
       <TestimonialsSection />
       <BlogPreview />
