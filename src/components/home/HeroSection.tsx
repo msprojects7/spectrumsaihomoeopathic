@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ShieldCheck, Sparkles, HeartHandshake } from "lucide-react";
 import { PillButton } from "@/components/common/Button";
+import { HeroImageSlider } from "@/components/home/HeroImageSlider";
 
 export function HeroSection() {
   return (
@@ -42,19 +42,10 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="hidden sm:block sm:absolute sm:-bottom-4 sm:-left-4 sm:right-6 sm:top-6 sm:rounded-[2.5rem] sm:rounded-tr-[5.5rem] sm:bg-[#DCEFE3]"
               />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#dce7df] bg-[#F4F7F4] shadow-[0_24px_60px_-20px_rgba(16,44,70,0.22)] sm:aspect-[5/4] sm:rounded-[2.5rem] sm:rounded-tr-[5.5rem]">
-                <Image
-                  src="/images/clinic/home-banner.png"
-                  alt="Spectrum Sai Homoeo Multi-Specialty Clinic consultation and doctors"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
+              <HeroImageSlider />
 
               {/* Floating Trust Info Card */}
-              <div className="mt-3 rounded-2xl border border-[#dce7df] bg-white/95 p-3.5 shadow-[0_16px_40px_-14px_rgba(16,44,70,0.2)] backdrop-blur-md sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs sm:rounded-3xl sm:p-5">
+              <div className="relative z-20 mt-3 rounded-2xl border border-[#dce7df] bg-white/95 p-3.5 shadow-[0_16px_40px_-14px_rgba(16,44,70,0.2)] backdrop-blur-md sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs sm:rounded-3xl sm:p-5">
                 <p className="font-display text-[10px] font-semibold uppercase tracking-wider text-[#4f7d58] !text-left sm:text-xs">
                   Trusted Family Care
                 </p>

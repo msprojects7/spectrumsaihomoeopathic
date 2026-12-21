@@ -7,6 +7,7 @@ import {
   FOOTER_SPECIAL_TREATMENTS,
   NAV_LINKS,
 } from "@/content/navigation";
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
 
 export function Footer() {
   return (
@@ -17,12 +18,12 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="inline-flex items-center rounded-2xl bg-white px-3.5 py-2 shadow-sm"
+              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm"
             >
               <Image
-                src="/images/logo/logo-whatsapp.png"
+                src="/images/logo/spectrum-logo.png"
                 alt="Spectrum Sai Homoeo Multi-Specialty Clinic"
-                width={200}
+                width={215}
                 height={32}
                 className="h-7 w-auto object-contain sm:h-8"
               />
@@ -179,17 +180,15 @@ export function Footer() {
         </div>
 
         {/* Medical Responsibility & Copyright */}
-        <div className="mt-12 border-t border-white/15 pt-8">
+        <div className="mt-10">
           <p className="text-justify text-xs leading-relaxed text-white/65">
             <strong>Medical Information Notice:</strong>{" "}
             {SITE_CONFIG.medicalDisclaimer}
           </p>
-          <div className="mt-4 flex flex-col items-start justify-between gap-2 text-xs text-white/65 sm:flex-row sm:items-center">
-            <p>
-              © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
-              reserved.
+          <div className="mt-6 border-t border-white/15 pt-6 text-center text-xs text-white/65">
+            <p className="text-center">
+              © <CopyrightYear /> {SITE_CONFIG.name}. All rights reserved.
             </p>
-            <p>Chennai (Sithalapakkam) • Coimbatore (Sivanandhapuram)</p>
           </div>
         </div>
       </div>

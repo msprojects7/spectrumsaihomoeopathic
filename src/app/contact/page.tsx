@@ -63,8 +63,8 @@ export default function ContactPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#dce7df] bg-white shadow-lg sm:rounded-[2.25rem]">
                 <Image
-                  src="/images/clinic/contact-clinic.webp"
-                  alt="Contact Spectrum Sai Homoeo Clinic"
+                  src="/images/Warm clinic reception conversation.png"
+                  alt="Warm clinic reception conversation at Spectrum Sai Homoeo"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"

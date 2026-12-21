@@ -47,7 +47,7 @@ export default function SpecialTreatmentsPage() {
                 key={treatment.slug}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#dce7df] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_-20px_rgba(16,44,70,0.16)] sm:rounded-[2rem]"
               >
-                <div className="relative h-40 w-full overflow-hidden bg-[#F4F7F4] sm:h-52">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#F4F7F4]">
                   <Image
                     src={treatment.image}
                     alt={treatment.title}

@@ -30,19 +30,19 @@ export function Navbar() {
 
   return (
     <header className="sticky top-2.5 z-50 mx-auto w-full max-w-7xl px-3 sm:top-4 sm:px-6">
-      <div className="flex items-center justify-between gap-2 rounded-full border border-[#dce7df] bg-white/95 px-3 py-2 shadow-[0_12px_36px_-14px_rgba(16,44,70,0.18)] backdrop-blur-md sm:gap-3 sm:px-6 sm:py-2.5">
+      <div className="flex items-center justify-between gap-2 rounded-full border border-[#dce7df] bg-white/95 px-3 py-1.5 shadow-[0_12px_36px_-14px_rgba(16,44,70,0.18)] backdrop-blur-md sm:gap-3 sm:px-6 sm:py-2">
         <Link
           href="/"
           className="flex shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102C46]"
           aria-label="Spectrum Sai Homoeo Multi-Specialty Clinic Home"
         >
           <Image
-            src="/images/logo/logo-whatsapp.png"
+            src="/images/logo/spectrum-logo.png"
             alt="Spectrum Sai Homoeo Multi-Specialty Clinic"
-            width={200}
-            height={32}
+            width={185}
+            height={28}
             priority
-            className="h-6 w-auto object-contain sm:h-8"
+            className="h-6 w-auto object-contain sm:h-7"
           />
         </Link>
 

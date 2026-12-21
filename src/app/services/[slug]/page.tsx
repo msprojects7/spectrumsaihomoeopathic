@@ -91,7 +91,7 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2.25rem] border border-[#dce7df] bg-white shadow-lg">
+              <div className="relative aspect-video overflow-hidden rounded-[2.25rem] border border-[#dce7df] bg-white shadow-lg">
                 <Image
                   src={service.image}
                   alt={service.title}

@@ -6,7 +6,7 @@ export const DOCTORS: DoctorProfile[] = [
     name: "Dr. Sujatha Gopinath",
     credentials: "BHMS",
     role: "Founder and Chief Doctor",
-    image: "/images/doctors/dr-sujatha-gopinath.jpg",
+    image: "/images/doctors/IMG_7709.jpg",
     phone: "+91 99625 55604",
     shortBio:
       "Founder and Chief Doctor of Spectrum Sai Homoeo Multi-Specialty Clinic, recognized for her dedication to compassionate, whole-person patient care.",
@@ -25,7 +25,7 @@ export const DOCTORS: DoctorProfile[] = [
     name: "Dr. D. Gopinath",
     credentials: "BHMS",
     role: "Co-Founder and Chief Doctor",
-    image: "/images/doctors/dr-gopinath.jpg",
+    image: "/images/doctors/IMG_7710.jpg",
     phone: "+91 99625 55605",
     shortBio:
       "Co-Founder and Chief Doctor of Spectrum Sai Homoeo Multi-Specialty Clinic, dedicated to individualized homeopathic care for chronic and family health concerns.",

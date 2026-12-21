@@ -1,16 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MessageCircle, Mail, Phone, CheckCircle2, AlertCircle } from "lucide-react";
-import { CLINIC_LOCATIONS, SITE_CONFIG } from "@/content/site-config";
+import { AlertCircle } from "lucide-react";
+import { CLINIC_LOCATIONS } from "@/content/site-config";
 import { SPECIAL_TREATMENTS } from "@/content/treatments";
 import { HEALTHCARE_SERVICES } from "@/content/services";
 import {
   buildAppointmentWhatsAppMessage,
-  buildMailtoUrl,
   buildWhatsAppUrl,
 } from "@/lib/whatsapp";
 import { PillButton } from "@/components/common/Button";
@@ -52,12 +50,6 @@ const TREATMENT_OPTIONS = [
 ];
 
 export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: string }) {
-  const [preparedEnquiry, setPreparedEnquiry] = useState<{
-    whatsappUrl: string;
-    mailtoUrl: string;
-    summary: AppointmentFormValues;
-  } | null>(null);
-
   const today = new Date().toISOString().split("T")[0];
 
   const {
@@ -80,11 +72,13 @@ export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: 
   const onSubmit = (data: AppointmentFormValues) => {
     const text = buildAppointmentWhatsAppMessage(data);
     const whatsappUrl = buildWhatsAppUrl(text);
-    const mailtoUrl = buildMailtoUrl(
-      `Appointment Enquiry: ${data.treatment} (${data.name})`,
-      text
-    );
-    setPreparedEnquiry({ whatsappUrl, mailtoUrl, summary: data });
+    const link = document.createElement("a");
+    link.href = whatsappUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -294,58 +288,6 @@ export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: 
           </PillButton>
         </div>
       </form>
-
-      {preparedEnquiry && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="mt-6 rounded-3xl border border-[#A7C9A9] bg-[#DCEFE3]/60 p-5 sm:p-6"
-        >
-          <div className="flex items-start gap-3">
-            <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#4f7d58]"
-              aria-hidden="true"
-            />
-            <div className="flex-1">
-              <h3 className="font-serif text-xl text-[#102C46]">
-                Enquiry Ready to Send
-              </h3>
-              <p className="mt-1 text-sm text-[#24415c]">
-                Your appointment enquiry for{" "}
-                <strong>{preparedEnquiry.summary.treatment}</strong> at{" "}
-                <strong>{preparedEnquiry.summary.location}</strong> is ready.
-                Choose how you would like to send it to our clinic team:
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href={preparedEnquiry.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#102C46] px-5 py-2.5 font-display text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#193d5f]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Send via WhatsApp</span>
-                </a>
-                <a
-                  href={preparedEnquiry.mailtoUrl}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#102C46]/30 bg-white px-5 py-2.5 font-display text-sm font-semibold text-[#102C46] transition-colors hover:bg-[#F4F7F4]"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Send via Email</span>
-                </a>
-                <a
-                  href={`tel:${SITE_CONFIG.primaryPhone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#102C46]/30 bg-white px-5 py-2.5 font-display text-sm font-semibold text-[#102C46] transition-colors hover:bg-[#F4F7F4]"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>Call {SITE_CONFIG.primaryPhone}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

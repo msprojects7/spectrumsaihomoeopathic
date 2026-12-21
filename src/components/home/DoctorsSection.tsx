@@ -18,43 +18,43 @@ export function DoctorsSection() {
           titleClassName="lg:whitespace-nowrap"
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-3xl gap-6 lg:grid-cols-2">
           {DOCTORS.map((doc, idx) => (
             <FadeIn key={doc.id} delay={idx * 0.08}>
-              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce7df] bg-[#F4F7F4] p-4 sm:rounded-[2.25rem] sm:p-7">
-                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl border border-[#dce7df] bg-white sm:rounded-[1.75rem]">
+              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce7df] bg-[#F4F7F4] p-4 sm:rounded-3xl sm:p-5">
+                <div className="relative h-60 w-full shrink-0 overflow-hidden rounded-2xl border border-[#dce7df] bg-white sm:h-64">
                   <Image
                     src={doc.image}
                     alt={`${doc.name}, ${doc.credentials} — ${doc.role}`}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 560px"
+                    sizes="(max-width: 1024px) 100vw, 360px"
                     className="object-cover object-top"
                   />
                 </div>
 
-                <div className="mt-4 flex flex-1 flex-col sm:mt-5">
-                  <span className="inline-block w-fit rounded-full bg-[#DCEFE3] px-3 py-1 font-display text-[11px] font-semibold text-[#102C46] sm:text-xs">
+                <div className="mt-3.5 flex flex-1 flex-col sm:mt-4">
+                  <span className="inline-block w-fit rounded-full bg-[#DCEFE3] px-2.5 py-0.5 font-display text-[11px] font-semibold text-[#102C46]">
                     {doc.role}
                   </span>
-                  <h3 className="mt-2.5 font-serif text-xl text-[#102C46] sm:mt-3 sm:text-2xl">
+                  <h3 className="mt-2 font-serif text-lg text-[#102C46] sm:text-xl">
                     {doc.name}, {doc.credentials}
                   </h3>
-                  <p className="mt-2 flex-1 text-justify text-[13px] leading-relaxed text-[#4f677d] sm:mt-2.5 sm:text-sm">
+                  <p className="mt-1.5 flex-1 text-justify text-xs leading-relaxed text-[#4f677d] sm:text-[13px]">
                     {doc.shortBio}
                   </p>
 
-                  <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="mt-4 grid grid-cols-2 gap-2">
                     <PillButton
                       href="/appointment"
                       size="sm"
                       showArrow
-                      className="h-10 w-full px-2.5 text-[11px] sm:h-11 sm:px-4 sm:text-sm"
+                      className="h-9 w-full px-2 text-[11px] sm:h-10 sm:px-3 sm:text-xs"
                     >
                       Book Appointment
                     </PillButton>
                     <a
                       href={`tel:${doc.phone.replace(/\s+/g, "")}`}
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#102C46]/25 bg-white px-2.5 font-display text-[11px] font-semibold text-[#102C46] transition-colors hover:bg-[#DCEFE3]/40 sm:h-11 sm:px-4 sm:text-sm"
+                      className="inline-flex h-9 w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-[#102C46]/25 bg-white px-2 font-display text-[11px] font-semibold text-[#102C46] transition-colors hover:bg-[#DCEFE3]/40 sm:h-10 sm:px-3 sm:text-xs"
                     >
                       <Phone className="h-3.5 w-3.5 shrink-0 text-[#4f7d58]" aria-hidden="true" />
                       <span>{doc.phone}</span>

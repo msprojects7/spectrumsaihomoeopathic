@@ -14,48 +14,41 @@ export function AboutSection() {
   return (
     <section className="py-10 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-14">
-          {/* Image Composition */}
-          <FadeIn className="lg:col-span-6">
+        <div className="grid items-center gap-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-6">
+          {/* Block 1: Eyebrow + Heading (above image on both mobile and left column on desktop) */}
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
+            <SectionHeading
+              eyebrow="About Spectrum Sai"
+              title="Healthcare That Begins With Understanding You."
+            />
+          </div>
+
+          {/* Block 2: Image Composition (below heading on both mobile and left column on desktop) */}
+          <FadeIn className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
             <div className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#dce7df] bg-[#F4F7F4] shadow-[0_20px_50px_-20px_rgba(16,44,70,0.18)] sm:rounded-[2.25rem] sm:rounded-bl-[5rem]">
+              <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-[#dce7df] bg-[#F4F7F4] shadow-[0_20px_50px_-20px_rgba(16,44,70,0.18)] sm:rounded-[2.25rem]">
                 <Image
-                  src="/images/clinic/clinic-office.jpg"
-                  alt="Spectrum Sai Homoeo Multi-Specialty Clinic consultation room"
+                  src="/images/logo/about-storefront.jpg"
+                  alt="Spectrum Sai Homoeo Multi-Specialty Clinic"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-left"
                 />
-              </div>
-              <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[#dce7df] bg-[#F4F7F4] p-3.5 sm:absolute sm:-bottom-6 sm:right-6 sm:mt-0 sm:max-w-xs sm:gap-4 sm:rounded-3xl sm:bg-white sm:p-4 sm:shadow-lg">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl">
-                  <Image
-                    src="/images/clinic/clinic-interior.jpg"
-                    alt="Spectrum Sai Homoeo clinic interior"
-                    fill
-                    sizes="56px"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="font-serif text-base text-[#102C46] !text-left">
-                    Treating People, Not Just Symptoms
-                  </p>
-                  <p className="text-xs text-[#4f677d] !text-left">
-                    Near Medavakkam, Chennai &amp; Coimbatore
-                  </p>
-                </div>
               </div>
             </div>
           </FadeIn>
 
-          {/* Editorial Copy */}
-          <FadeIn delay={0.1} className="lg:col-span-6">
-            <SectionHeading
-              eyebrow="About Spectrum Sai"
-              title="Healthcare That Begins With Understanding You."
-              description="At Spectrum Sai Homoeo Multi-Specialty Clinic, we believe everyone deserves thoughtful, individualized care. With over 45 years of trusted clinical experience, our practice combines traditional homeopathic wisdom with attentive, patient-first consultations."
-            />
+          {/* Block 3: Editorial Copy (below image on mobile, right column on desktop) */}
+          <FadeIn
+            delay={0.1}
+            className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center"
+          >
+            <p className="max-w-2xl text-justify text-sm leading-relaxed text-[#4f677d] sm:text-base">
+              At Spectrum Sai Homoeo Multi-Specialty Clinic, we believe everyone
+              deserves thoughtful, individualized care. With over 45 years of
+              trusted clinical experience, our practice combines traditional
+              homeopathic wisdom with attentive, patient-first consultations.
+            </p>
 
             <p className="mt-3.5 max-w-2xl text-justify text-sm leading-relaxed text-[#4f677d] sm:mt-4 sm:text-base">
               Founded by{" "}
