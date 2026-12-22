@@ -7,7 +7,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Pediatric & Developmental Care",
     shortDescription:
       "Individualized homeopathic support for children with Autism and ADHD, designed to complement developmental therapies and support focus, emotional balance, and overall well-being.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/01-autism-adhd.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/01-autism-adhd.jpg",
     benefits: [
       "Supports focus & attention",
       "Promotes emotional balance",
@@ -51,7 +51,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Dermatology & Scalp Care",
     shortDescription:
       "Gentle constitutional homeopathy for scalp psoriasis aimed at soothing itching, reducing flaking, and supporting long-term skin balance.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/02-scalp-psoriasis.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/02-scalp-psoriasis.jpg",
     benefits: [
       "Soothes irritation & itching",
       "Supports natural scalp recovery",
@@ -92,7 +92,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Women's & Hormonal Health",
     shortDescription:
       "Personalized homeopathic care for PCOD and thyroid imbalances, supporting hormonal harmony, menstrual regularity, and metabolic well-being.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/03-pcod-thyroid.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/03-pcod-thyroid.jpg",
     benefits: [
       "Supports hormonal balance",
       "Addresses menstrual & metabolic concerns",
@@ -131,7 +131,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Trichology & Hair Care",
     shortDescription:
       "Root-cause homeopathic care for hair thinning, patchy hair loss, postpartum shedding, and dandruff-related hair fall.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/04-hair-fall.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/04-hair-fall.jpg",
     benefits: [
       "Targets hormonal & nutritional triggers",
       "Supports scalp & follicle health",
@@ -181,7 +181,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Digestive & Hepatobiliary Support",
     shortDescription:
       "Supportive homeopathic care for gallstone-related digestive discomfort, bloating, and biliary symptoms under careful medical monitoring.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/05-gall-stone.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/05-gall-stone.jpg",
     benefits: [
       "Eases digestive discomfort & bloating",
       "Supports liver & biliary wellness",
@@ -219,7 +219,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Women's & Glandular Care",
     shortDescription:
       "Gentle, individualized homeopathic support for glandular and breast tissue tenderness, coordinated with regular clinical screening.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/06-adenosis.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/06-adenosis.jpg",
     benefits: [
       "Supports hormonal & tissue comfort",
       "Non-invasive constitutional care",
@@ -256,7 +256,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Bones & Joint Care",
     shortDescription:
       "Personalized homeopathic care for knee osteoarthritis, stiffness, and joint discomfort to support mobility and daily comfort.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/07-knee-degeneration-oa.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/07-knee-degeneration-oa.jpg",
     benefits: [
       "Supports joint mobility & comfort",
       "Addresses inflammation & stiffness",
@@ -296,7 +296,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Gastroenterology",
     shortDescription:
       "Holistic homeopathic care for chronic acidity, gastritis, bloating, and digestive sensitivity.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/08-indigestion-gastric-ulcer.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/08-indigestion-gastric-ulcer.jpg",
     benefits: [
       "Calms recurrent acidity & reflux",
       "Supports digestive comfort",
@@ -326,7 +326,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Spine & Joint Care",
     shortDescription:
       "Individualized homeopathic support for neck and lower-back stiffness, posture strain, and nerve-related discomfort.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/09-spondylosis-cervical-lumbar.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/09-spondylosis-cervical-lumbar.jpg",
     benefits: [
       "Eases neck & lower-back stiffness",
       "Supports posture & mobility",
@@ -356,7 +356,7 @@ export const SPECIAL_TREATMENTS: SpecialTreatment[] = [
     eyebrow: "Joint & Mobility Care",
     shortDescription:
       "Targeted homeopathic support for shoulder stiffness, night pain, and restricted range of motion.",
-    image: "/doctor-website-medical-banners/doctor-website-medical-banners-16x9/10-frozen-shoulder-peri-arthritis.jpg",
+    image: "/doctor-website-medical-banners-16x9-updated-doctors/10-frozen-shoulder-peri-arthritis.jpg",
     benefits: [
       "Supports shoulder range of motion",
       "Eases night-time discomfort",

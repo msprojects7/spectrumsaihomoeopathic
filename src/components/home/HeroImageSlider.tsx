@@ -7,15 +7,15 @@ import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
-    src: "/images/homepage-images-herosection/02-child-and-parent-consultation.jpg",
+    src: "/images/homepage-images-herosection/doctor-homepage-carousel-4x3-updated-doctors/02-child-and-parent-consultation.jpg",
     alt: "Pediatric and family consultation at Spectrum Sai Homoeo Multi-Specialty Clinic",
   },
   {
-    src: "/images/homepage-images-herosection/03-middle-aged-woman-consultation.jpg",
+    src: "/images/homepage-images-herosection/doctor-homepage-carousel-4x3-updated-doctors/03-middle-aged-woman-consultation.jpg",
     alt: "Personalized women's health consultation at Spectrum Sai Homoeo Multi-Specialty Clinic",
   },
   {
-    src: "/images/homepage-images-herosection/01-elderly-woman-consultation.jpg",
+    src: "/images/homepage-images-herosection/doctor-homepage-carousel-4x3-updated-doctors/01-elderly-woman-consultation.jpg",
     alt: "Senior patient consultation at Spectrum Sai Homoeo Multi-Specialty Clinic",
   },
 ];
