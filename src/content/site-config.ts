@@ -3,7 +3,7 @@ import { ClinicLocation, Testimonial } from "@/types";
 export const SITE_CONFIG = {
   name: "Spectrum Sai Homoeo Multi-Specialty Clinic",
   shortName: "Spectrum Sai Homoeo",
-  url: "https://spectrumsaihomoeopathic.com",
+  url: "https://www.spectrumsaihomoeopathic.com",
   email: "saihomoeopathic@gmail.com",
   primaryPhone: "+91 99625 55605",
   secondaryPhone: "+91 99625 55604",
