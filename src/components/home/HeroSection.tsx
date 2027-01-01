@@ -9,11 +9,19 @@ export function HeroSection() {
       {/* Subtle Organic Background Accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#DCEFE3]/60 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(220, 239, 227, 0.75) 0%, rgba(220, 239, 227, 0) 70%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#F4F7F4] blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(244, 247, 244, 0.9) 0%, rgba(244, 247, 244, 0) 70%)",
+        }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
