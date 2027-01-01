@@ -1,5 +1,5 @@
 export const GTM_ID =
-  process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-PRNMQ7QX";
+  process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-MNR53W36";
 
 declare global {
   interface Window {
