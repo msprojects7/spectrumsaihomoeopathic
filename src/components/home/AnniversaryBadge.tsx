@@ -77,7 +77,7 @@ export function AnniversaryBadge() {
       <span className="relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#A7C9A9]/60 bg-gradient-to-r from-[#102C46] via-[#1d5260] to-[#4f7d58] px-3.5 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-white shadow-[0_6px_18px_-4px_rgba(16,44,70,0.38)] transition-transform duration-200 hover:scale-[1.03] sm:px-4 sm:py-1.5 sm:text-xs">
         <Award className="h-3 w-3 text-white sm:h-3.5 sm:w-3.5" aria-hidden="true" />
         <span>
-          20<span className="lowercase">th</span> Anniversary
+          18<span className="lowercase">th</span> Anniversary
         </span>
       </span>
     </div>
