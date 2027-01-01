@@ -11,6 +11,7 @@ import {
   buildAppointmentWhatsAppMessage,
   buildWhatsAppUrl,
 } from "@/lib/whatsapp";
+import { pushDataLayerEvent } from "@/lib/gtm";
 import { PillButton } from "@/components/common/Button";
 
 const appointmentSchema = z.object({
@@ -70,6 +71,11 @@ export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: 
   });
 
   const onSubmit = (data: AppointmentFormValues) => {
+    pushDataLayerEvent("appointment_enquiry_submit", {
+      treatment: data.treatment,
+      clinic_location: data.location,
+      preferred_date: data.preferredDate || "not_specified",
+    });
     const text = buildAppointmentWhatsAppMessage(data);
     const whatsappUrl = buildWhatsAppUrl(text);
     const link = document.createElement("a");

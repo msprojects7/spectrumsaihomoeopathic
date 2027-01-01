@@ -3,6 +3,8 @@ import { DM_Serif_Display, Inter, Manrope } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/common/JsonLd";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
+import { GTM_ID } from "@/lib/gtm";
 import { getOrganizationSchema, getWebsiteSchema } from "@/lib/seo";
 import { SITE_CONFIG } from "@/content/site-config";
 import "./globals.css";
@@ -61,6 +63,16 @@ export default function RootLayout({
       className={`${dmSerif.variable} ${inter.variable} ${manrope.variable}`}
     >
       <body className="min-h-screen bg-white text-[#102C46] antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <GoogleTagManager />
         <JsonLd data={[getOrganizationSchema(), getWebsiteSchema()]} />
         <a
           href="#main-content"
