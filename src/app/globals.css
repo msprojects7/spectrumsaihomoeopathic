@@ -93,3 +93,22 @@ body {
   font-size: clamp(1.125rem, 2vw, 1.65rem);
   line-height: 1.25;
 }
+
+@keyframes paper-blast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+      scale(1) rotate(var(--rot));
+  }
+}
+
+.animate-paper-blast {
+  animation: paper-blast 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

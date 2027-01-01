@@ -1,6 +1,7 @@
 import { ShieldCheck, Sparkles, HeartHandshake } from "lucide-react";
 import { PillButton } from "@/components/common/Button";
 import { HeroImageSlider } from "@/components/home/HeroImageSlider";
+import { AnniversaryBadge } from "@/components/home/AnniversaryBadge";
 
 export function HeroSection() {
   return (
@@ -19,13 +20,16 @@ export function HeroSection() {
         <div className="grid items-center gap-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-5">
           {/* Block 1: Eyebrow + Headline */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCEFE3] px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-[#102C46] sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#4f7d58] sm:h-2 sm:w-2"
-                aria-hidden="true"
-              />
-              Chennai &amp; Coimbatore • Homeopathy
-            </span>
+            <div className="flex flex-col-reverse items-center gap-2 lg:flex-row lg:flex-wrap lg:justify-start">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCEFE3] px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-[#102C46] sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#4f7d58] sm:h-2 sm:w-2"
+                  aria-hidden="true"
+                />
+                Chennai &amp; Coimbatore • Homeopathy
+              </span>
+              <AnniversaryBadge />
+            </div>
 
             <h1 className="heading-hero mt-3 font-serif text-[#102C46] sm:mt-5">
               Care That Understands You.{" "}
