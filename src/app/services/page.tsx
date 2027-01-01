@@ -64,18 +64,19 @@ export default function ServicesPage() {
                     {service.shortDescription}
                   </p>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#dce7df] pt-4">
+                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#dce7df] pt-4">
                     <Link
                       href={`/services/${service.slug}`}
                       className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#102C46] hover:text-[#4f7d58]"
                     >
-                      <span>Learn More</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span>Explore {service.title}</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </Link>
 
                     <Link
                       href={`/appointment?treatment=${encodeURIComponent(service.title)}`}
-                      className="rounded-full bg-[#DCEFE3] px-4 py-1.5 font-display text-xs font-semibold text-[#102C46] transition-colors hover:bg-[#A7C9A9]/60"
+                      aria-label={`Book appointment for ${service.title}`}
+                      className="shrink-0 rounded-full bg-[#DCEFE3] px-4 py-1.5 font-display text-xs font-semibold text-[#102C46] transition-colors hover:bg-[#A7C9A9]/60"
                     >
                       Book Appointment
                     </Link>

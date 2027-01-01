@@ -83,14 +83,17 @@ export default function SpecialTreatmentsPage() {
                     ))}
                   </ul>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#dce7df] pt-4">
+                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#dce7df] pt-4">
                     {treatment.hasDetailPage ? (
                       <Link
                         href={`/special-treatments/${treatment.slug}`}
                         className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#102C46] hover:text-[#4f7d58]"
                       >
-                        <span>Read Full Guide</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <span>
+                          Read Full Guide
+                          <span className="sr-only"> on {treatment.title}</span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </Link>
                     ) : (
                       <span className="font-display text-xs font-medium text-[#4f677d]">
@@ -100,7 +103,8 @@ export default function SpecialTreatmentsPage() {
 
                     <Link
                       href={`/appointment?treatment=${encodeURIComponent(treatment.title)}`}
-                      className="rounded-full bg-[#DCEFE3] px-4 py-1.5 font-display text-xs font-semibold text-[#102C46] transition-colors hover:bg-[#A7C9A9]/60"
+                      aria-label={`Book enquiry for ${treatment.title}`}
+                      className="shrink-0 rounded-full bg-[#DCEFE3] px-4 py-1.5 font-display text-xs font-semibold text-[#102C46] transition-colors hover:bg-[#A7C9A9]/60"
                     >
                       Book Enquiry
                     </Link>

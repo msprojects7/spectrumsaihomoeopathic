@@ -132,7 +132,10 @@ export function BlogListingClient({ articles }: { articles: BlogArticle[] }) {
                   href={`/blog/${article.slug}`}
                   className="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#102C46] hover:text-[#4f7d58]"
                 >
-                  <span>Read More</span>
+                  <span>
+                    Read Full Article
+                    <span className="sr-only">: {article.title}</span>
+                  </span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

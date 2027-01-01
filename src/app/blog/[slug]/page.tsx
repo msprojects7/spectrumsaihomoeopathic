@@ -190,7 +190,7 @@ export default async function BlogDetailPage({
                         {rel.title}
                       </h3>
                       <span className="mt-3 inline-flex items-center gap-1 font-display text-xs font-semibold text-[#102C46]">
-                        Read More <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        Read Full Article <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </div>
                   </Link>
