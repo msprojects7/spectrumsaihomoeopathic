@@ -96,7 +96,9 @@ export function HeroSection() {
                   <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </span>
                 <span className="leading-tight">
-                  45+ Years
+                  <span className="block whitespace-nowrap text-[clamp(0.56rem,2.4vw,0.875rem)]">
+                    45+ Years of Legacy
+                  </span>
                   <span className="block whitespace-nowrap text-[clamp(0.54rem,2.3vw,0.75rem)]">
                     2nd Generation Doctors
                   </span>

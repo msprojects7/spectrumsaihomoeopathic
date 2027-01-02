@@ -19,7 +19,7 @@ export const SITE_CONFIG = {
   stats: [
     { value: "50K+", label: "Happy Patients" },
     { value: "60+", label: "Specialists" },
-    { value: "45+", label: "Years • 2nd Generation Doctors" },
+    { value: "45+", label: "Years of Legacy • 2nd Generation Doctors" },
   ],
   social: {
     facebook: "https://www.facebook.com/spectrumsaihomoeo/",
