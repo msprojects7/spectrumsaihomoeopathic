@@ -147,35 +147,35 @@ export default function ContactPage() {
                 </article>
               ))}
 
-              <div className="rounded-2xl border border-[#dce7df] bg-white p-4 sm:rounded-[2rem] sm:p-7">
-                <h2 className="font-serif text-2xl text-[#102C46]">
+              <div className="rounded-2xl border border-[#dce7df] bg-white p-3.5 sm:rounded-[2rem] sm:p-7">
+                <h2 className="font-serif text-lg text-[#102C46] sm:text-2xl">
                   Direct Doctor Lines &amp; Email
                 </h2>
-                <div className="mt-4 space-y-3 text-sm text-[#24415c]">
+                <div className="mt-3 space-y-2 text-xs text-[#24415c] sm:mt-4 sm:space-y-3 sm:text-sm">
                   {DOCTORS.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F4F7F4] px-4 py-3"
+                      className="flex items-center justify-between gap-2 rounded-xl bg-[#F4F7F4] px-3 py-2 sm:rounded-2xl sm:px-4 sm:py-3"
                     >
-                      <span className="font-semibold text-[#102C46]">
+                      <span className="min-w-0 truncate font-semibold text-[#102C46]">
                         {doc.name}, {doc.credentials}
                       </span>
                       <a
                         href={`tel:${doc.phone.replace(/\s+/g, "")}`}
-                        className="font-display font-semibold text-[#4f7d58] hover:text-[#102C46]"
+                        className="shrink-0 whitespace-nowrap font-display font-semibold text-[#4f7d58] hover:text-[#102C46]"
                       >
                         {doc.phone}
                       </a>
                     </div>
                   ))}
-                  <div className="flex items-center gap-2.5 pt-2">
+                  <div className="flex items-center gap-2 rounded-xl bg-[#F4F7F4] px-3 py-2 sm:gap-2.5 sm:bg-transparent sm:px-0 sm:py-0 sm:pt-2">
                     <Mail
-                      className="h-4 w-4 shrink-0 text-[#4f7d58]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#4f7d58] sm:h-4 sm:w-4"
                       aria-hidden="true"
                     />
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
-                      className="font-semibold text-[#102C46] hover:text-[#4f7d58]"
+                      className="break-all font-semibold text-[#102C46] hover:text-[#4f7d58]"
                     >
                       {SITE_CONFIG.email}
                     </a>

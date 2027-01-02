@@ -13,7 +13,7 @@ import { MedicalDisclaimer } from "@/components/common/MedicalDisclaimer";
 export const metadata = buildMetadata({
   title: "About Us | Spectrum Sai Homoeo Multi-Specialty Clinic",
   description:
-    "Learn about Spectrum Sai Homoeo Multi-Specialty Clinic—over 45 years of experience in personalized, non-invasive homeopathic care in Chennai and Coimbatore.",
+    "Learn about Spectrum Sai Homoeo Multi-Specialty Clinic—2nd-generation homeopathic doctors with over 45 years of clinical legacy in Chennai and Coimbatore.",
   path: "/about",
 });
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
                       45+
                     </p>
                     <p className="font-display text-[9px] font-semibold uppercase leading-tight tracking-wide text-[#4f7d58] !text-center sm:text-[10px] sm:tracking-wider">
-                      Years Experience
+                      Years • 2nd Generation
                     </p>
                   </div>
                   <div>

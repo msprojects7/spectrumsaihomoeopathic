@@ -95,7 +95,12 @@ export function HeroSection() {
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCEFE3] text-[#102C46] sm:h-8 sm:w-8">
                   <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </span>
-                <span>45+ Years Experience</span>
+                <span className="leading-tight">
+                  45+ Years
+                  <span className="block whitespace-nowrap text-[clamp(0.54rem,2.3vw,0.75rem)]">
+                    2nd Generation Doctors
+                  </span>
+                </span>
               </div>
               <div className="flex flex-col items-center gap-1.5 text-center text-[11px] font-medium leading-tight text-[#24415c] sm:flex-row sm:text-left sm:text-sm">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCEFE3] text-[#102C46] sm:h-8 sm:w-8">

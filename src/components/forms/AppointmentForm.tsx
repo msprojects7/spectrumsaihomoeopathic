@@ -1,9 +1,9 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, MapPin, UserRound } from "lucide-react";
 import { CLINIC_LOCATIONS } from "@/content/site-config";
 import { SPECIAL_TREATMENTS } from "@/content/treatments";
 import { HEALTHCARE_SERVICES } from "@/content/services";
@@ -23,7 +23,11 @@ const appointmentSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Please enter a valid email address."),
+    .refine(
+      (val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+      "Please enter a valid email address."
+    )
+    .optional(),
   phone: z
     .string()
     .trim()
@@ -75,6 +79,8 @@ export function AppointmentForm({
   const {
     register,
     handleSubmit,
+    control,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentSchema),
@@ -88,6 +94,11 @@ export function AppointmentForm({
       message: "",
     },
   });
+
+  const selectedLocationName = useWatch({ control, name: "location" });
+  const selectedClinic =
+    CLINIC_LOCATIONS.find((loc) => loc.name === selectedLocationName) ??
+    CLINIC_LOCATIONS[0];
 
   const onSubmit = (data: AppointmentFormValues) => {
     pushDataLayerEvent("appointment_enquiry_submit", {
@@ -121,6 +132,61 @@ export function AppointmentForm({
           email enquiry directly to our clinic team. Your slot is confirmed once
           our clinic coordinator replies with available timings.
         </p>
+      </div>
+
+      <div className="mb-4 rounded-xl border border-[#A7C9A9]/60 bg-[#DCEFE3]/45 p-3 sm:mb-6 sm:rounded-2xl sm:p-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:shrink-0">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#4f7d58] shadow-xs sm:h-9 sm:w-9">
+              <UserRound className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="whitespace-nowrap font-display text-[10px] font-semibold uppercase tracking-wider text-[#4f7d58] !text-left sm:text-[11px]">
+                Selected Clinic &amp; Doctor
+              </p>
+              <p className="whitespace-nowrap font-serif text-sm text-[#102C46] !text-left sm:text-base lg:text-lg">
+                {selectedClinic.doctorInCharge}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-1.5 border-t border-[#A7C9A9]/35 pt-1.5 text-[11px] text-[#24415c] sm:border-t-0 sm:pt-0 sm:text-right sm:text-sm">
+            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4f7d58] sm:hidden" aria-hidden="true" />
+            <div>
+              <p className="font-display text-xs font-semibold text-[#102C46] !text-left sm:text-sm sm:!text-right">
+                {selectedClinic.name}
+              </p>
+              <p className="text-[11px] leading-snug text-[#4f677d] !text-left sm:text-xs sm:!text-right">
+                {selectedClinic.fullAddress}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-2.5 grid grid-cols-2 gap-1.5 border-t border-[#A7C9A9]/35 pt-2.5 sm:mt-3 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:pt-3">
+          {CLINIC_LOCATIONS.map((loc) => {
+            const isSelected = loc.name === selectedClinic.name;
+            return (
+              <button
+                key={loc.id}
+                type="button"
+                onClick={() =>
+                  setValue("location", loc.name, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  })
+                }
+                aria-pressed={isSelected}
+                className={`whitespace-nowrap rounded-full px-1.5 py-1.5 text-center font-display text-[clamp(0.56rem,2.35vw,0.75rem)] font-semibold leading-none transition-colors sm:px-3.5 sm:py-2 sm:text-xs ${
+                  isSelected
+                    ? "bg-[#102C46] text-white shadow-xs"
+                    : "border border-[#dce7df] bg-white text-[#102C46] hover:bg-[#F4F7F4]"
+                }`}
+              >
+                {loc.city} • {loc.doctorInCharge.replace(", BHMS", "")}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -180,7 +246,8 @@ export function AppointmentForm({
               htmlFor="patient-email"
               className="mb-1.5 block font-display text-sm font-semibold text-[#102C46]"
             >
-              Email Address <span className="text-red-600">*</span>
+              Email Address{" "}
+              <span className="font-normal text-[#4f677d]">(Optional)</span>
             </label>
             <input
               id="patient-email"
@@ -267,7 +334,7 @@ export function AppointmentForm({
             >
               {CLINIC_LOCATIONS.map((loc) => (
                 <option key={loc.id} value={loc.name}>
-                  {loc.name}
+                  {loc.name} ({loc.doctorInCharge})
                 </option>
               ))}
             </select>

@@ -22,22 +22,31 @@ export function buildWhatsAppUrl(
 
 export function buildAppointmentWhatsAppMessage(params: {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   treatment: string;
   location: string;
   preferredDate: string;
   message?: string;
 }): string {
+  const matchedClinic = CLINIC_LOCATIONS.find(
+    (loc) =>
+      loc.name === params.location ||
+      loc.city.toLowerCase() === params.location.toLowerCase()
+  );
+
   const lines = [
     "Hello Spectrum Sai Homoeo,",
     "I would like to enquire about an appointment.",
     "",
     `Patient Name: ${params.name}`,
     `Phone: ${params.phone}`,
-    `Email: ${params.email}`,
+    ...(params.email?.trim() ? [`Email: ${params.email.trim()}`] : []),
     `Treatment / Concern: ${params.treatment}`,
     `Preferred Clinic: ${params.location}`,
+    ...(matchedClinic
+      ? [`Consulting Doctor: ${matchedClinic.doctorInCharge}`]
+      : []),
     `Preferred Date: ${params.preferredDate}`,
   ];
   if (params.message?.trim()) {

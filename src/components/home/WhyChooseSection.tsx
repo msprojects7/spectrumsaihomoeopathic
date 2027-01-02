@@ -19,7 +19,7 @@ const REASONS = [
     icon: Award,
     title: "Experienced Practitioners",
     description:
-      "Guided by Dr. D. Gopinath, BHMS, and Dr. Sujatha Gopinath, BHMS, bringing over 45 years of clinical experience.",
+      "Guided by 2nd-generation homeopathic physicians Dr. D. Gopinath, BHMS, and Dr. Sujatha Gopinath, BHMS, bringing over 45 years of clinical legacy.",
   },
   {
     icon: MessageSquareHeart,

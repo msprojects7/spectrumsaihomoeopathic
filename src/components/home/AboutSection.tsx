@@ -46,8 +46,9 @@ export function AboutSection() {
             <p className="max-w-2xl text-justify text-sm leading-relaxed text-[#4f677d] sm:text-base">
               At Spectrum Sai Homoeo Multi-Specialty Clinic, we believe everyone
               deserves thoughtful, individualized care. With over 45 years of
-              trusted clinical experience, our practice combines traditional
-              homeopathic wisdom with attentive, patient-first consultations.
+              clinical legacy led by 2nd-generation homeopathic doctors, our
+              practice combines classical homeopathic wisdom with attentive,
+              patient-first consultations.
             </p>
 
             <p className="mt-3.5 max-w-2xl text-justify text-sm leading-relaxed text-[#4f677d] sm:mt-4 sm:text-base">

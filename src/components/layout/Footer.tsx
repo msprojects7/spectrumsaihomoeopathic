@@ -30,8 +30,9 @@ export function Footer() {
             </Link>
             <p className="mt-4 max-w-sm text-justify text-xs leading-relaxed text-white/80 sm:text-sm">
               Trusted, personalized homeopathic healthcare in Chennai and
-              Coimbatore. Combining over 45 years of clinical experience with
-              compassionate, whole-person consultations for every generation.
+              Coimbatore. Combining over 45 years of 2nd-generation homeopathic
+              expertise with compassionate, whole-person consultations for every
+              generation.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
