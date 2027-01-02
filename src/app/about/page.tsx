@@ -110,8 +110,9 @@ export default function AboutPage() {
                     <p className="font-serif text-base text-[#102C46] !text-center sm:text-xl">
                       45+
                     </p>
-                    <p className="font-display text-[9px] font-semibold uppercase leading-tight tracking-wide text-[#4f7d58] !text-center sm:text-[10px] sm:tracking-wider">
-                      Years • 2nd Generation
+                    <p className="font-display text-[clamp(0.45rem,1.9vw,0.625rem)] font-semibold uppercase leading-tight tracking-normal text-[#4f7d58] !text-center sm:tracking-wider">
+                      <span className="block whitespace-nowrap">Years of Legacy</span>
+                      <span className="block whitespace-nowrap">2nd Generation Doctors</span>
                     </p>
                   </div>
                   <div>
