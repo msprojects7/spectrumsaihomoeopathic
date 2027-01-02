@@ -1,8 +1,23 @@
-import { SITE_CONFIG } from "@/content/site-config";
+import { CLINIC_LOCATIONS, SITE_CONFIG } from "@/content/site-config";
 
-export function buildWhatsAppUrl(customMessage?: string): string {
+export function getClinicWhatsAppNumber(locationName?: string): string {
+  if (!locationName) return SITE_CONFIG.whatsappNumber;
+  const match = CLINIC_LOCATIONS.find(
+    (loc) =>
+      loc.name === locationName ||
+      loc.city.toLowerCase() === locationName.toLowerCase()
+  );
+  if (!match) return SITE_CONFIG.whatsappNumber;
+  return match.phone.replace(/[^\d]/g, "");
+}
+
+export function buildWhatsAppUrl(
+  customMessage?: string,
+  phoneNumber?: string
+): string {
   const text = customMessage ?? SITE_CONFIG.defaultWhatsappMessage;
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  const targetNumber = phoneNumber || SITE_CONFIG.whatsappNumber;
+  return `https://wa.me/${targetNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export function buildAppointmentWhatsAppMessage(params: {

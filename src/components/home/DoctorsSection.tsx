@@ -45,7 +45,9 @@ export function DoctorsSection() {
 
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     <PillButton
-                      href="/appointment"
+                      href={`/appointment?location=${
+                        doc.id === "dr-d-gopinath" ? "coimbatore" : "chennai"
+                      }`}
                       size="sm"
                       showArrow
                       className="h-9 w-full px-2 text-[11px] sm:h-10 sm:px-3 sm:text-xs"

@@ -140,7 +140,7 @@ export function Footer() {
                     />
                     <span>{loc.fullAddress}</span>
                   </p>
-                  <p className="flex items-center gap-2">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <Phone
                       className="h-4 w-4 shrink-0 text-[#A7C9A9]"
                       aria-hidden="true"
@@ -151,6 +151,9 @@ export function Footer() {
                     >
                       {loc.phone}
                     </a>
+                    <span className="text-xs text-white/65">
+                      ({loc.doctorInCharge})
+                    </span>
                   </p>
                 </div>
               ))}

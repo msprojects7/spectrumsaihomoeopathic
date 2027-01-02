@@ -1,6 +1,6 @@
 import { Phone, MessageCircle, Clock, ShieldCheck } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
-import { SITE_CONFIG } from "@/content/site-config";
+import { CLINIC_LOCATIONS, SITE_CONFIG } from "@/content/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
@@ -16,9 +16,9 @@ export const metadata = buildMetadata({
 export default async function AppointmentPage({
   searchParams,
 }: {
-  searchParams: Promise<{ treatment?: string }>;
+  searchParams: Promise<{ treatment?: string; location?: string }>;
 }) {
-  const { treatment } = await searchParams;
+  const { treatment, location } = await searchParams;
   const whatsappHref = buildWhatsAppUrl();
 
   return (
@@ -49,7 +49,10 @@ export default async function AppointmentPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
-              <AppointmentForm defaultTreatment={treatment ?? ""} />
+              <AppointmentForm
+                defaultTreatment={treatment ?? ""}
+                defaultLocation={location ?? ""}
+              />
             </div>
 
             <aside className="space-y-4 sm:space-y-6 lg:col-span-4">
@@ -72,20 +75,18 @@ export default async function AppointmentPage({
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Message on WhatsApp</span>
                   </a>
-                  <a
-                    href={`tel:${SITE_CONFIG.primaryPhone.replace(/\s+/g, "")}`}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#102C46]/25 bg-white px-4 py-2.5 font-display text-xs font-semibold text-[#102C46] hover:bg-[#DCEFE3]/40 sm:px-5 sm:py-3 sm:text-sm"
-                  >
-                    <Phone className="h-4 w-4 text-[#4f7d58]" aria-hidden="true" />
-                    <span>Chennai: {SITE_CONFIG.primaryPhone}</span>
-                  </a>
-                  <a
-                    href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#102C46]/25 bg-white px-4 py-2.5 font-display text-xs font-semibold text-[#102C46] hover:bg-[#DCEFE3]/40 sm:px-5 sm:py-3 sm:text-sm"
-                  >
-                    <Phone className="h-4 w-4 text-[#4f7d58]" aria-hidden="true" />
-                    <span>Coimbatore: {SITE_CONFIG.secondaryPhone}</span>
-                  </a>
+                  {CLINIC_LOCATIONS.map((loc) => (
+                    <a
+                      key={loc.id}
+                      href={`tel:${loc.phone.replace(/\s+/g, "")}`}
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-[#102C46]/25 bg-white px-4 py-2.5 font-display text-xs font-semibold text-[#102C46] hover:bg-[#DCEFE3]/40 sm:px-5 sm:py-3 sm:text-sm"
+                    >
+                      <Phone className="h-4 w-4 text-[#4f7d58]" aria-hidden="true" />
+                      <span>
+                        {loc.city}: {loc.phone}
+                      </span>
+                    </a>
+                  ))}
                 </div>
 
                 <div className="mt-4 space-y-2 border-t border-[#dce7df] pt-4 text-xs text-[#24415c] sm:mt-6 sm:space-y-2.5 sm:pt-5">

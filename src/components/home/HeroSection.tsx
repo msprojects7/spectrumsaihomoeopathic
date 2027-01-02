@@ -39,10 +39,11 @@ export function HeroSection() {
               <AnniversaryBadge />
             </div>
 
-            <h1 className="heading-hero mt-3 font-serif text-[#102C46] sm:mt-5">
-              Care That Understands You.{" "}
+            <h1 className="mt-3 font-serif text-[clamp(1.25rem,5.2vw,1.75rem)] leading-[1.18] text-[#102C46] sm:mt-5 sm:text-4xl lg:text-[3.35rem] lg:leading-[1.14]">
+              Permanent Cure,{" "}
               <span className="italic text-[#4f7d58]">
-                Healing That Feels Personal.
+                Heals Naturally
+                <br className="sm:hidden" /> With No Side Effects.
               </span>
             </h1>
           </div>

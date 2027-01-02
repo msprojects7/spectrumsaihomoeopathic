@@ -39,8 +39,8 @@ export const CLINIC_LOCATIONS: ClinicLocation[] = [
       "Chennai – 600131, Tamil Nadu",
     ],
     fullAddress: "Sithalapakkam, Opp. KVB Bank, Chennai – 600131, Tamil Nadu",
-    phone: "+91 99625 55605",
-    doctorInCharge: "Dr. D. Gopinath, BHMS",
+    phone: "+91 99625 55604",
+    doctorInCharge: "Dr. Sujatha Gopinath, BHMS",
     hours: "9:00 AM – 2:00 PM & 5:00 PM – 9:30 PM",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Spectrum+Sai+Homoeopathic+Multi+Specialty+Clinic+Sithalapakkam+Chennai+600131",
@@ -55,8 +55,8 @@ export const CLINIC_LOCATIONS: ClinicLocation[] = [
     ],
     fullAddress:
       "59/3, Sathy Road, Sivanandhapuram, Coimbatore – 641035, Tamil Nadu",
-    phone: "+91 99625 55604",
-    doctorInCharge: "Dr. Sujatha Gopinath, BHMS",
+    phone: "+91 99625 55605",
+    doctorInCharge: "Dr. D. Gopinath, BHMS",
     hours: "9:00 AM – 2:00 PM & 5:00 PM – 9:30 PM",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=59%2F3+Sathy+Road+Sivanandhapuram+Coimbatore+641035",

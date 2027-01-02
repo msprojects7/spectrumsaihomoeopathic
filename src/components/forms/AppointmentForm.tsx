@@ -10,6 +10,7 @@ import { HEALTHCARE_SERVICES } from "@/content/services";
 import {
   buildAppointmentWhatsAppMessage,
   buildWhatsAppUrl,
+  getClinicWhatsAppNumber,
 } from "@/lib/whatsapp";
 import { pushDataLayerEvent } from "@/lib/gtm";
 import { PillButton } from "@/components/common/Button";
@@ -50,7 +51,25 @@ const TREATMENT_OPTIONS = [
   "General Homeopathic Consultation",
 ];
 
-export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: string }) {
+function resolveClinicLocation(defaultLocation?: string): string {
+  if (!defaultLocation) return CLINIC_LOCATIONS[0].name;
+  const normalized = defaultLocation.trim().toLowerCase();
+  const match = CLINIC_LOCATIONS.find(
+    (loc) =>
+      loc.id.toLowerCase() === normalized ||
+      loc.city.toLowerCase() === normalized ||
+      loc.name.toLowerCase() === normalized
+  );
+  return match?.name ?? CLINIC_LOCATIONS[0].name;
+}
+
+export function AppointmentForm({
+  defaultTreatment = "",
+  defaultLocation = "",
+}: {
+  defaultTreatment?: string;
+  defaultLocation?: string;
+}) {
   const today = new Date().toISOString().split("T")[0];
 
   const {
@@ -64,7 +83,7 @@ export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: 
       email: "",
       phone: "",
       treatment: defaultTreatment,
-      location: CLINIC_LOCATIONS[0].name,
+      location: resolveClinicLocation(defaultLocation),
       preferredDate: "",
       message: "",
     },
@@ -77,7 +96,8 @@ export function AppointmentForm({ defaultTreatment = "" }: { defaultTreatment?: 
       preferred_date: data.preferredDate || "not_specified",
     });
     const text = buildAppointmentWhatsAppMessage(data);
-    const whatsappUrl = buildWhatsAppUrl(text);
+    const targetNumber = getClinicWhatsAppNumber(data.location);
+    const whatsappUrl = buildWhatsAppUrl(text, targetNumber);
     const link = document.createElement("a");
     link.href = whatsappUrl;
     link.target = "_blank";
